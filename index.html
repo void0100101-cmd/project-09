@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT 09</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#intro {
+  background: #d00000;
+}
+
+.eye {
+  width: 190px;
+  height: 110px;
+  background: black;
+  border-radius: 100% 0;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pupil {
+  width: 55px;
+  height: 55px;
+  background: #d00000;
+  border-radius: 50%;
+  border: 12px solid black;
+}
+
+#login {
+  display: none;
+  background: black;
+}
+
+#loginEye {
+  width: 75px;
+  height: 43px;
+  margin-bottom: 30px;
+}
+
+#loginEye .pupil {
+  width: 25px;
+  height: 25px;
+  border-width: 6px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 4px;
+  width: 85%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.panel h2 {
+  color: black;
+  letter-spacing: 3px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  border: 1px solid #999;
+  margin: 12px 0;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  background: #d00000;
+  color: white;
+  border: none;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+#error {
+  color: red;
+  font-size: 13px;
+}
+
+#final {
+  display: none;
+  background: #d00000;
+  color: black;
+  padding: 25px;
+  text-align: center;
+  overflow: auto;
+}
+
+#final pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: monospace;
+  text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="intro">
+  <div class="eye">
+    <div class="pupil"></div>
+  </div>
+</div>
+
+<div class="screen" id="login">
+
+  <div class="eye" id="loginEye">
+    <div class="pupil"></div>
+  </div>
+
+  <div class="panel">
+    <h2>PROJECT 09</h2>
+
+    <input
+      id="code"
+      placeholder="ENTER CODE"
+      maxlength="20"
+      autocomplete="off"
+    >
+
+    <button id="confirm">
+      ПОДТВЕРДИТЬ
+    </button>
+
+    <p id="error"></p>
+  </div>
+</div>
+
+<div class="screen" id="final">
+  <h1>PROJECT 09</h1>
+
+  <pre>
+PROJECT 09
+ACCESS GRANTED
+
+ЗДЕСЬ БУДЕТ ТВОЙ ТЕСТОВЫЙ ТЕКСТ
+  </pre>
+</div>
+
+<script>
+const intro = document.getElementById('intro');
+const login = document.getElementById('login');
+const finalScreen = document.getElementById('final');
+const code = document.getElementById('code');
+const error = document.getElementById('error');
+
+setTimeout(() => {
+  intro.style.display = 'none';
+
+  setTimeout(() => {
+    login.style.display = 'flex';
+
+    setTimeout(() => {
+      document.getElementById('loginEye').style.display = 'flex';
+    }, 2000);
+
+  }, 3000);
+
+}, 2000);
+
+code.addEventListener('input', () => {
+  code.value = code.value.toUpperCase();
+});
+
+function checkCode() {
+  if (code.value.trim() === 'VAY') {
+    login.style.display = 'none';
+    finalScreen.style.display = 'flex';
+  } else {
+    error.textContent = 'НЕВЕРНЫЙ КОД';
+  }
+}
+
+document.getElementById('confirm')
+  .addEventListener('click', checkCode);
+
+code.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    checkCode();
+  }
+});
+</script>
+
+</body>
+</html>
